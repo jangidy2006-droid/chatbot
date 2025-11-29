@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Online Tutoring Bot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        #chat-container {
+            width: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 0;
+        }
+        #chat-box {
+            height: 450px;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        .msg {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            max-width: 80%;
+        }
+        .user {
+            background: #d1e7ff;
+            text-align: right;
+            margin-left: auto;
+        }
+        .bot {
+            background: #e8e8e8;
+            text-align: left;
+        }
+        #input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+        #input-area input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+        }
+        #input-area button {
+            padding: 12px;
+            background: #007bff;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        #input-area button:hover {
+            background: #005dc1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chat-container">
+    <div id="chat-box"></div>
+
+    <div id="input-area">
+        <input type="text" id="userInput" placeholder="Ask something..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    // Simple knowledge base
+    const responses = {
+        "hello": "Hello! How can I help you today?",
+        "hi": "Hi! Ask me anything about tutoring.",
+        "how are you": "I'm just code, but I'm doing great!",
+        "what is online tutoring": "Online tutoring is learning through video calls, chat, or digital tools with expert tutors.",
+        "subjects available": "We offer Math, Science, English, Coding, Physics, Chemistry, Biology and more!",
+        "fees": "Fees depend on the tutor and subject. On average ₹200–₹600 per session.",
+        "how to book": "Choose a tutor → Select time → Confirm booking → Start learning!",
+        "tutor": "A tutor is a trained expert who helps students learn a subject.",
+        "math tutor": "We have expert Math tutors who teach classes 1-12, JEE, NEET, and more.",
+        "contact": "You can contact support at support@tutormarket.com.",
+        "timing": "Tutors are available 24/7. Choose your preferred time slot.",
+"who can join": "Any student from class 1 to college level can join the tutoring platform.",
+"how to register": "Click on the Sign Up button, fill in your details, and verify your email to register.",
+"payment methods": "We accept UPI, Credit/Debit cards, and Net Banking.",
+"refund policy": "If you're not satisfied, you can request a refund within 24 hours of your first session.",
+"trial class": "Yes! We offer one free trial class for new students.",
+"best tutor": "You can filter tutors based on ratings, experience, and subject expertise.",
+"how to rate tutor": "After your session, you can rate the tutor on a scale of 1–5 stars.",
+"languages available": "Tutors are available in English, Hindi, Marathi, Tamil, Telugu, Bengali, and more!",
+"study materials": "Yes, tutors provide notes, PDFs, assignments, and practice questions.",
+"can i change tutor": "Yes, you can switch tutors anytime without extra charge.",
+"session duration": "Each session is usually 45–60 minutes long.",
+"attendance": "Attendance is recorded automatically during online tutoring sessions.",
+"certificate": "Some courses offer completion certificates after you finish learning.",
+"live classes": "Yes, we offer live 1-on-1 and group classes.",
+"group classes": "Group classes allow 3–10 students to study together at lower cost.",
+"offline classes": "Currently we offer only online classes.",
+"can parents join": "Parents can monitor sessions and track performance through the dashboard.",
+"performance report": "Monthly performance reports are provided for each student.",
+"homework help": "Yes! Tutors can help with homework, assignments, and projects.",
+"exam preparation": "We offer tutoring for JEE, NEET, Boards, and competitive exams.",
+"tutor experience": "Our tutors have 2–15+ years of teaching experience.",
+"availability": "Tutors are available 24/7 based on your chosen time slot.",
+"cancel session": "You can cancel a session up to 2 hours before the start time.",
+"late policy": "If you're late by more than 15 minutes, the session may be marked as completed.",
+"technical issues": "If you face issues, contact support or request class rescheduling.",
+    };
+
+    function sendMessage() {
+        let input = document.getElementById("userInput").value;
+        if (input.trim() === "") return;
+
+        showMessage(input, "user");
+        document.getElementById("userInput").value = "";
+
+        setTimeout(() => botReply(input), 500);
+    }
+
+    function showMessage(text, sender) {
+        let chatBox = document.getElementById("chat-box");
+        let div = document.createElement("div");
+        div.className = "msg " + sender;
+        div.innerText = text;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function botReply(input) {
+        let msg = input.toLowerCase();
+
+        // Check if question exists in responses
+        if (responses[msg]) {
+            showMessage(responses[msg], "bot");
+        } else {
+            // Smart fallback replies
+            showMessage("Sorry, I don't have information on that yet. Try asking about tutors, fees, subjects, or booking!", "bot");
+        }
+    }
+</script>
+
+</body>
+</html>
